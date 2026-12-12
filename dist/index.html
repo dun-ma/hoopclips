@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f7f5ee" />
+    <title>刚才那球 · 篮球十佳球</title>
+    <meta
+      name="description"
+      content="选择篮球比赛录像，剪出进球和出手前的配合，下载 MP4。"
+    />
+    <meta property="og:title" content="刚才那球 · 篮球十佳球" />
+    <meta property="og:description" content="把篮球比赛录像剪成十佳球。" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://topplays-studio.linenlatch18.chatgpt.site/court-cover.jpg"
+    />
+    <link rel="icon" href="./ball.png" />
+    <link rel="preload" as="image" href="./court-cover.jpg" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./fonts/noto-serif-headlines.woff2" />
+    <link rel="stylesheet" href="./studio.css" />
+  </head>
+  <body>
+    <header>
+      <div class="frame mast">
+        <a class="brand" href="#main" aria-label="刚才那球首页"
+          ><img src="./ball.png" width="34" height="34" alt="" /><span
+            ><b>刚才那球</b><small>COURTCUT</small></span
+          ></a
+        ><button id="share" class="subtle" type="button">分享给球友</button>
+      </div>
+    </header>
+    <main id="main" class="frame">
+      <section class="court" id="drop" aria-labelledby="title">
+        <div class="work">
+          <div id="welcome">
+            <h1 id="title"><span>本场</span><span>十佳球</span></h1>
+            <p class="intro">从一场比赛里，剪出值得回看的进球。</p>
+            <div class="actions">
+              <button type="button" id="hero-pick" class="primary">选择比赛录像</button>
+            </div>
+          </div>
+          <input
+            type="file"
+            id="file"
+            hidden
+            accept="video/*,.mov,.mp4,.m4v,.webm"
+          />
+          <form id="form" hidden>
+            <h2 id="edit-title">剪辑这场比赛</h2>
+            <div class="file-row">
+              <div>
+                <strong id="filename"></strong><small id="filemeta"></small>
+              </div>
+              <button type="button" id="replace" class="under">更换录像</button>
+            </div>
+            <div class="selectors">
+              <label class="mode-row" for="source-type">录像类型
+                <select id="source-type">
+                  <option value="auto">自动判断</option>
+                  <option value="broadcast">电视转播</option>
+                  <option value="court">球场单机位</option>
+                  <option value="half-court">半场三对三</option>
+                </select>
+              </label>
+              <label class="mode-row" for="mode">剪辑方式
+                <select id="mode">
+                  <option value="top10">十佳球倒数</option>
+                  <option value="featured">精彩回合</option>
+                  <option value="all">全部进球</option>
+                </select>
+              </label>
+            </div>
+            <p id="intro" class="note">选出最多 10 个进球，按名次倒数出场。</p>
+            <div class="actions">
+              <button id="generate" type="submit" class="primary">
+                生成十佳球</button
+              ><button type="button" id="back" class="subtle">返回首页</button>
+            </div>
+            <div id="job" hidden>
+              <div class="job-line">
+                <span id="status" role="status"></span
+                ><button id="cancel" type="button" class="under">取消</button>
+              </div>
+              <progress id="progress" max="1" value="0"></progress>
+            </div>
+          </form>
+          <p role="alert" id="error" hidden></p>
+        </div>
+        <div class="court-photo">
+          <img src="./court-cover.jpg" alt="球员跃起单手投篮" fetchpriority="high" />
+          <button id="hero-watch" type="button" class="watch"><i aria-hidden="true"></i>看样片</button>
+        </div>
+      </section>
+      <div class="foot">
+        <span>适合比分持续显示的转播，或单机位半场录像</span
+        ><button class="under" id="guide-open" type="button">使用说明</button>
+      </div>
+      <section id="result" aria-labelledby="result-name" hidden>
+        <div class="result-head">
+          <div>
+            <h2 id="result-name">本场十佳球</h2>
+            <p id="result-summary"></p>
+          </div>
+          <a id="download" class="primary" download>下载 MP4</a>
+        </div>
+        <video
+          id="out"
+          controls
+          playsinline
+          preload="metadata"
+          aria-label="本次剪辑结果"
+        ></video>
+        <div class="ranks" id="result-plays" aria-label="跳到集锦中的进球"></div>
+      </section>
+    </main>
+    <dialog id="sample-box" aria-labelledby="sample-name">
+      <div class="modal-head">
+        <div>
+          <small>比赛样片 · 1 分 31 秒</small>
+          <h2 id="sample-name">Shilo 三对三半决赛</h2>
+        </div>
+        <button type="button" class="dismiss" data-close aria-label="关闭样片">
+          ×
+        </button>
+      </div>
+      <video
+        id="sample"
+        controls
+        playsinline
+        preload="none"
+        src="./sample.mp4"
+        poster="./poster.jpg"
+        aria-label="Shilo 三对三半决赛十佳球"
+      ></video>
+      <div class="ranks" id="ranks" aria-label="跳到指定名次"></div>
+      <div class="modal-foot">
+        <button type="button" id="trial" class="under">用示例片段试剪</button
+        ><a class="under" href="./sample.mp4" download="Shilo半决赛-十佳球.mp4"
+          >下载样片</a
+        >
+      </div>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guide-name">
+      <div class="modal-head">
+        <h2 id="guide-name">使用说明</h2>
+        <button type="button" class="dismiss" data-close aria-label="关闭说明">
+          ×
+        </button>
+      </div>
+      <p>
+        比赛转播请选两队比分持续可见的录像。老转播的比分牌若频繁消失或几球合并更新，容易漏剪。单机位录像请尽量拍全篮筐和篮网。
+      </p>
+      <p>
+        半场三对三按一分、两分计分时，可选「半场三对三」。有比分条时会同时核对篮筐画面。比分条消失或镜头切换时可能漏球。
+      </p>
+      <p>
+        转播集锦保留投篮前的进攻。十佳球和精彩回合选运动战进球。「全部进球」也包含罚球。
+      </p>
+      <p>
+        整场录像建议用电脑处理，推荐 H.264 编码的 MP4。剪辑期间请保持页面打开。首次使用画面识别时需加载约 120 MB。
+      </p>
+      <a
+        class="source"
+        href="https://archive.org/details/nactvmb-Shilo_3v3_Basketball_Tournament_Finals_Semi_finals_on_October_26_2024."
+        target="_blank"
+        rel="noopener"
+        >比赛样片来源 · NACTV</a
+      >
+    </dialog>
+    <dialog id="share-box" aria-labelledby="share-name">
+      <div class="modal-head">
+        <h2 id="share-name">分享给球友</h2>
+        <button type="button" class="dismiss" data-close aria-label="关闭分享">
+          ×
+        </button>
+      </div>
+      <input id="share-url" readonly aria-label="网站地址" /><button
+        type="button"
+        id="copy-url"
+        class="primary"
+      >
+        复制网址
+      </button>
+    </dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

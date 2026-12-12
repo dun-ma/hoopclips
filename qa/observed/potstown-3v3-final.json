@@ -1,0 +1,32 @@
+{
+  "clips": [
+    {
+      "start": 17.78,
+      "end": 23.33,
+      "goal": 21.03,
+      "score": 0.9314006734006733,
+      "points": 1,
+      "scores": [
+        8,
+        7
+      ],
+      "team": 1,
+      "rank": null
+    },
+    {
+      "start": 23.33,
+      "end": 29.509999999999998,
+      "goal": 26.91,
+      "score": 1.2441672278338947,
+      "points": 2,
+      "scores": [
+        10,
+        7
+      ],
+      "team": 0,
+      "rank": null
+    }
+  ],
+  "events": 2,
+  "method": "broadcast"
+}

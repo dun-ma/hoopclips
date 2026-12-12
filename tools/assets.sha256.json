@@ -1,0 +1,9 @@
+{
+  "poster.jpg": "8b8d9eee4209a56ba859ff61f704e41f3cd8697b369200c0987ee496310eaf46",
+  "sample.mp4": "be3c4cdb88e20dfa8307f256b9400a443033e4dc8c103569c414e7dc3029fdb6",
+  "trial.mp4": "9700266abe2a5a1e9296be7a6db2c93f623d882dad59a886d3272a0d905b11be",
+  "vendor/mediabunny.min.mjs": "42d6f069c9a96836f97be3a93a5c4fdceb3695217e04a07bf345ae597c0dc9c4",
+  "vendor/ort-wasm-simd-threaded.mjs": "745eb7c0ce6f18a6aa521971b2877babc7ffb27eecb58ab3bc6e5ef4692672e8",
+  "vendor/ort-wasm-simd-threaded.wasm": "207d02be4591c156b0a98f024f3d58005b5b04c92274d759fb390338c63559ea",
+  "vendor/ort.wasm.min.mjs": "f53ed4792e758e7232f779d479eb8931b97ff3ab2e3b9a33ee00d1251ffdaad6"
+}

@@ -1,0 +1,34 @@
+{
+  "bytes": 109320641,
+  "sha256": "ee84af83416d90640ea350281f3708f6fc888fed697f55b96fba8bd57e21cff6",
+  "chunks": [
+    {
+      "name": "court-1.bin",
+      "bytes": 16777216
+    },
+    {
+      "name": "court-2.bin",
+      "bytes": 16777216
+    },
+    {
+      "name": "court-3.bin",
+      "bytes": 16777216
+    },
+    {
+      "name": "court-4.bin",
+      "bytes": 16777216
+    },
+    {
+      "name": "court-5.bin",
+      "bytes": 16777216
+    },
+    {
+      "name": "court-6.bin",
+      "bytes": 16777216
+    },
+    {
+      "name": "court-7.bin",
+      "bytes": 8657345
+    }
+  ]
+}

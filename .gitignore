@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+/dist/poster.jpg
+/dist/sample.mp4
+/dist/trial.mp4
+/dist/vendor/court-*.bin
+/dist/vendor/mediabunny.min.mjs
+/dist/vendor/ort.wasm.min.mjs
+/dist/vendor/ort-wasm-simd-threaded.mjs
+/dist/vendor/ort-wasm-simd-threaded.wasm
